@@ -340,8 +340,17 @@ h2 {
   color: var(--muted);
   font-weight: 600;
 }
+.results td {
+  vertical-align: middle;
+  font-size: 1.05rem;
+}
+.results td .fruit-label {
+  gap: 10px;
+  font-weight: 700;
+}
 .results td.strong {
   font-weight: 800;
+  font-size: 1.15rem;
 }
 .payout strong {
   color: var(--green);

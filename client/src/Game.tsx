@@ -285,7 +285,7 @@ function ResultTable({ result }: { result: RoundResult }) {
         {result.fruits.map((f) => (
           <tr key={f.fruit}>
             <td>
-              <FruitLabel fruit={f.fruit} size={28} />
+              <FruitLabel fruit={f.fruit} size={48} />
             </td>
             <td>{f.holders}명</td>
             <td className={f.display.kind === 'price' ? 'strong' : 'muted'}>{displayText(f.display)}</td>
