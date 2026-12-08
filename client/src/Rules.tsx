@@ -1,6 +1,7 @@
 // 참가자용 게임 설명. 규칙 원문은 RULES.md 이고, 이 화면은 그것을 쉽게 줄인 것이다.
 
-import { FRUITS, MAX_PLAYERS, MIN_PLAYERS, PRICE_OPTIONS, ROUNDS, fruitTypeCount } from '@fm/shared';
+import { useEffect } from 'react';
+import { FRUITS, MAX_PLAYERS, MIN_PLAYERS, PRICE_OPTIONS, ROUNDS, fruitTypeCount, type Mode } from '@fm/shared';
 import { FruitIcon } from './Fruit';
 
 const won = (amount: number) => `${amount.toLocaleString('ko-KR')}원`;
@@ -17,6 +18,7 @@ function playerBands(): Array<{ from: number; to: number; kinds: number }> {
   return bands;
 }
 
+/** 첫 화면·대기실용: 카드 안에 접었다 펼 수 있게 */
 export function Rules({ collapsed = false }: { collapsed?: boolean }) {
   return (
     <section className="card rules">
@@ -24,7 +26,44 @@ export function Rules({ collapsed = false }: { collapsed?: boolean }) {
         <summary>
           <h2>게임 방법</h2>
         </summary>
+        <RulesBody />
+      </details>
+    </section>
+  );
+}
 
+/** 게임 중 규칙 창: 화면 전체를 덮고, 지금 방의 모드를 표시한다 */
+export function RulesSheet({ mode, onClose }: { mode: Mode; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="sheet" role="dialog" aria-modal="true" aria-label="게임 방법">
+      <div className="sheet-head">
+        <h2>게임 방법</h2>
+        <button type="button" className="sheet-close" onClick={onClose}>
+          닫기
+        </button>
+      </div>
+      <div className="sheet-body rules">
+        <RulesBody mode={mode} />
+      </div>
+    </div>
+  );
+}
+
+function RulesBody({ mode }: { mode?: Mode }) {
+  const current = (m: Mode) => (mode === m ? <span className="badge">이번 게임</span> : null);
+  return (
+    <>
         <p className="lead">
           과일을 파는 상인이 되어 {ROUNDS}라운드 동안 판매가를 정합니다. <strong>돈을 가장 많이 번 사람</strong>이
           이깁니다. 동점이면 공동 승리입니다.
@@ -85,12 +124,12 @@ export function Rules({ collapsed = false }: { collapsed?: boolean }) {
           따라 다릅니다.
         </p>
         <div className="modes">
-          <div>
-            <h4>기본 모드</h4>
+          <div className={mode === 'basic' ? 'current' : ''}>
+            <h4>기본 모드 {current('basic')}</h4>
             <p>가장 낮은 가격을 적은 사람들이 총 액수를 똑같이 나눕니다.</p>
           </div>
-          <div>
-            <h4>라스베가스 모드</h4>
+          <div className={mode === 'vegas' ? 'current' : ''}>
+            <h4>라스베가스 모드 {current('vegas')}</h4>
             <p>
               같은 가격을 적은 사람은 모두 탈락합니다. 남은 사람 중 가장 낮은 가격을 적은 1명이 총 액수를 모두
               가져갑니다. 남은 사람이 없으면 아무도 못 법니다.
@@ -134,7 +173,6 @@ export function Rules({ collapsed = false }: { collapsed?: boolean }) {
           앱에는 채팅이 없습니다. 같은 공간에서 <strong>말로 자유롭게</strong> 협상하고 약속하세요. 약속을 지킬지는
           각자의 선택입니다.
         </p>
-      </details>
-    </section>
+    </>
   );
 }

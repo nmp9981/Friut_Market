@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { MAX_PLAYERS, MIN_PLAYERS, fruitTypeCount, type Mode, type RoomView } from '@fm/shared';
 import { Final, Game, MODE_LABEL } from './Game';
-import { Rules } from './Rules';
+import { Rules, RulesSheet } from './Rules';
 import { loadSession, request, saveSession, socket } from './socket';
 
 export function App() {
   const [view, setView] = useState<RoomView | null>(null);
   const [connected, setConnected] = useState(socket.connected);
   const [resuming, setResuming] = useState(() => loadSession() !== null);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const closeRules = useCallback(() => setRulesOpen(false), []);
 
   useEffect(() => {
     const onState = (next: RoomView) => setView(next);
@@ -49,8 +51,16 @@ export function App() {
     <main className="app">
       <header className="top">
         <h1>과일 시장</h1>
-        <span className={connected ? 'dot on' : 'dot off'} title={connected ? '연결됨' : '연결 끊김'} />
+        <div className="top-right">
+          {view !== null && view.phase !== 'lobby' && (
+            <button type="button" className="rules-button" onClick={() => setRulesOpen(true)}>
+              규칙
+            </button>
+          )}
+          <span className={connected ? 'dot on' : 'dot off'} title={connected ? '연결됨' : '연결 끊김'} />
+        </div>
       </header>
+      {rulesOpen && view !== null && <RulesSheet mode={view.mode} onClose={closeRules} />}
       {resuming ? (
         <p className="muted center">이전 방으로 돌아가는 중…</p>
       ) : view === null ? (
