@@ -188,17 +188,18 @@ function SecretControl({ view, open, onRun }: { view: RoomView; open: string[]; 
 }
 
 function ExchangeControl({ view, open, mine, onRun }: { view: RoomView; open: string[]; mine: string[]; onRun: Run }) {
-  const [from, setFrom] = useState(open[0]);
-  const [to, setTo] = useState('');
+  const [from, setFrom] = useState<string | null>(null);
+  const [to, setTo] = useState<string | null>(null);
   if (view.you.usedExchange) return <p className="muted small">교체는 이미 썼습니다.</p>;
   const options = view.fruits.filter((f) => !mine.includes(f));
-  const fromValue = open.includes(from) ? from : open[0];
+  const fromValue = from !== null && open.includes(from) ? from : open[0];
+  const toValue = to !== null && options.includes(to) ? to : null;
 
   const exchange = () => {
-    if (!to) return;
-    if (window.confirm(`${fromValue}을(를) ${to}(으)로 바꿀까요? 교체는 게임 전체에서 1번뿐이고 모두에게 공개됩니다.`)) {
-      onRun((ack) => socket.emit('game:exchange', { from: fromValue, to }, ack));
-      setTo('');
+    if (!toValue) return;
+    if (window.confirm(`${fromValue}을(를) ${toValue}(으)로 바꿀까요? 교체는 게임 전체에서 1번뿐이고 모두에게 공개됩니다.`)) {
+      onRun((ack) => socket.emit('game:exchange', { from: fromValue, to: toValue }, ack));
+      setTo(null);
     }
   };
 
@@ -207,23 +208,31 @@ function ExchangeControl({ view, open, mine, onRun }: { view: RoomView; open: st
       <div className="ability-title">
         교체 <span className="muted small">게임 전체 1번 · 확정 전 과일만 · 모두에게 공개</span>
       </div>
-      <div className="exchange">
-        <select value={fromValue} onChange={(e) => setFrom(e.target.value)}>
+      <div className="pick-row">
+        <span className="pick-label">내줄 과일</span>
+        <div className="pick-grid">
           {open.map((f) => (
-            <option key={f}>{f}</option>
+            <button key={f} type="button" className={f === fromValue ? 'pick active' : 'pick'} onClick={() => setFrom(f)}>
+              <FruitIcon fruit={f} size={34} />
+              <span>{f}</span>
+            </button>
           ))}
-        </select>
-        <span>→</span>
-        <select value={to} onChange={(e) => setTo(e.target.value)}>
-          <option value="">고르기</option>
-          {options.map((f) => (
-            <option key={f}>{f}</option>
-          ))}
-        </select>
-        <button type="button" disabled={!to} onClick={exchange}>
-          교체
-        </button>
+        </div>
       </div>
+      <div className="pick-row">
+        <span className="pick-label">받을 과일</span>
+        <div className="pick-grid">
+          {options.map((f) => (
+            <button key={f} type="button" className={f === toValue ? 'pick active' : 'pick'} onClick={() => setTo(f)}>
+              <FruitIcon fruit={f} size={34} />
+              <span>{f}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <button type="button" className="exchange-go" disabled={!toValue} onClick={exchange}>
+        {toValue ? `${fromValue} → ${toValue} 교체하기` : '받을 과일을 골라 주세요'}
+      </button>
     </div>
   );
 }
