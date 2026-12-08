@@ -64,7 +64,7 @@ export function Game({ view }: { view: RoomView }) {
                   const done = view.stage === 'bidding' && p.decided.includes(f);
                   return (
                     <span key={f} className={done ? 'chip done' : 'chip'} title={done ? `${f} 확정함` : `${f} 결정 중`}>
-                      <FruitIcon fruit={f} size={18} />
+                      <FruitIcon fruit={f} size={32} />
                       {f}
                       {done && ' ✓'}
                     </span>
