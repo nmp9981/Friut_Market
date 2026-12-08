@@ -24,6 +24,11 @@ const io = new Server<ClientToServer, ServerToClient, Record<string, never>, Soc
 const rooms = new RoomManager();
 const cleanupTimers = new Map<string, NodeJS.Timeout>();
 
+// 배포 서비스의 상태 확인용
+app.get('/healthz', (_req, res) => {
+  res.json({ ok: true, rooms: rooms.size });
+});
+
 // 빌드한 클라이언트가 있으면 같은 주소에서 제공한다(배포용).
 const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
 if (existsSync(clientDist)) {

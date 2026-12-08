@@ -1,0 +1,16 @@
+# Render 블루프린트. Render 대시보드에서 New > Blueprint 로 이 저장소를 고르면 이 설정대로 만든다.
+# 서버 하나가 게임 서버(Socket.IO)와 빌드된 화면을 같은 주소에서 함께 제공한다.
+# 방 정보는 메모리에만 있으므로 인스턴스는 1개여야 한다(무료 플랜은 1개 고정).
+services:
+  - type: web
+    name: fruit-market
+    runtime: node
+    plan: free
+    # 빌드에 vite, 실행에 tsx 가 필요하므로 devDependencies 까지 설치한다.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
