@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { MAX_PLAYERS, MIN_PLAYERS, fruitTypeCount, type Mode, type RoomView } from '@fm/shared';
 import { Final, Game, MODE_LABEL } from './Game';
+import { Rules } from './Rules';
 import { loadSession, request, saveSession, socket } from './socket';
 
 export function App() {
@@ -53,9 +54,15 @@ export function App() {
       {resuming ? (
         <p className="muted center">이전 방으로 돌아가는 중…</p>
       ) : view === null ? (
-        <Home />
+        <>
+          <Home />
+          <Rules />
+        </>
       ) : view.phase === 'lobby' ? (
-        <Lobby view={view} onLeave={leave} />
+        <>
+          <Lobby view={view} onLeave={leave} />
+          <Rules collapsed />
+        </>
       ) : view.phase === 'playing' ? (
         <Game view={view} />
       ) : (

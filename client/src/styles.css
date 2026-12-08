@@ -445,3 +445,124 @@ summary {
 .segmented .fruit-label {
   justify-content: center;
 }
+
+/* 게임 설명 */
+.rules {
+  line-height: 1.6;
+}
+.rules summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rules summary::-webkit-details-marker {
+  display: none;
+}
+.rules summary::after {
+  content: '펼치기';
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.rules details[open] > summary::after {
+  content: '접기';
+}
+.rules details {
+  border: 0;
+  padding: 0;
+}
+.rules h2 {
+  margin: 0;
+}
+.rules h3 {
+  font-size: 1rem;
+  margin: 20px 0 6px;
+  color: var(--green);
+}
+.rules h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+.rules p,
+.rules ul,
+.rules ol {
+  margin: 6px 0;
+}
+.rules ul,
+.rules ol {
+  padding-left: 1.3em;
+}
+.rules li {
+  margin: 3px 0;
+}
+.rules .lead {
+  margin-top: 12px;
+}
+.fruit-order {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+.fruit-order-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.85rem;
+  padding: 6px 0;
+  border-radius: 10px;
+  background: var(--bg);
+  line-height: 1.3;
+}
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.rules-table th,
+.rules-table td {
+  border: 1px solid var(--line);
+  padding: 6px 2px;
+}
+.rules-table th {
+  background: var(--bg);
+  font-weight: 600;
+}
+.modes {
+  display: grid;
+  gap: 8px;
+}
+.modes > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--green-soft);
+}
+.modes p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.example {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: 0.92rem;
+}
+.example-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.abilities {
+  margin: 6px 0;
+}
+.abilities dt {
+  font-weight: 800;
+  margin-top: 8px;
+}
+.abilities dd {
+  margin: 2px 0 0;
+}
