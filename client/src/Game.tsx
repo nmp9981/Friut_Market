@@ -173,13 +173,22 @@ function SecretControl({ view, open, onRun }: { view: RoomView; open: string[]; 
       <div className="ability-title">
         비밀 <span className="muted small">게임 전체 1번 · 고른 과일의 낙찰가를 비공개로</span>
       </div>
-      <div className={open.length === 2 ? 'segmented three' : 'segmented'}>
-        <button type="button" className={you.secretFruit === null ? 'active' : ''} onClick={() => set(null)}>
-          안 씀
+      <div className="pick-grid three">
+        <button type="button" className={you.secretFruit === null ? 'pick active' : 'pick'} onClick={() => set(null)}>
+          <span className="pick-none" aria-hidden="true">
+            ✕
+          </span>
+          <span>안 씀</span>
         </button>
         {open.map((f) => (
-          <button key={f} type="button" className={you.secretFruit === f ? 'active' : ''} onClick={() => set(f)}>
-            <FruitLabel fruit={f} size={20} />
+          <button
+            key={f}
+            type="button"
+            className={you.secretFruit === f ? 'pick active secret' : 'pick'}
+            onClick={() => set(f)}
+          >
+            <FruitIcon fruit={f} size={48} />
+            <span>{f}</span>
           </button>
         ))}
       </div>

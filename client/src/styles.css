@@ -671,3 +671,27 @@ summary {
 .exchange-go:disabled {
   opacity: 0.35;
 }
+
+/* 비밀: 큰 과일 그림 버튼 */
+.pick-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.pick-grid.three .pick {
+  padding: 8px 0;
+  font-size: 0.9rem;
+}
+.pick-none {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 1.3rem;
+}
+.pick.active.secret {
+  border-color: var(--ink);
+  outline-color: var(--ink);
+  background: #eceee9;
+}
